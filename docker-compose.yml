@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  reviewer:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-llama3-70b-8192}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - CACHE_ENABLED=${CACHE_ENABLED:-true}
+    volumes:
+      - ./reviews:/app/reviews
+    restart: unless-stopped
